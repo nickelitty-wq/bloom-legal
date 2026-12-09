@@ -1,0 +1,71 @@
+# Tells Bing/Yandex (IndexNow) which pages changed on every deploy.
+# Bing's index feeds ChatGPT search and Copilot, so new/updated pages reach AI answers faster.
+# Free, no secrets: the key is public by design (key file at the site root).
+name: indexnow
+on:
+  push:
+    branches: [main]
+    paths: ['**/*.html', 'sitemap.xml']
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 'Ping every URL in sitemap.xml'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Collect changed URLs
+        id: urls
+        env:
+          ALL: ${{ inputs.all }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess, json
+          host = "bloomaffirmations.app"
+          if os.environ.get("ALL") == "true" or not os.environ.get("BEFORE") or set(os.environ["BEFORE"]) == {"0"}:
+              urls = re.findall(r"<loc>([^<]+)</loc>", open("sitemap.xml").read())
+          else:
+              try:
+                  out = subprocess.run(["git", "diff", "--name-only", os.environ["BEFORE"], "HEAD"], capture_output=True, text=True, check=True).stdout
+              except subprocess.CalledProcessError:
+                  out = subprocess.run(["git", "diff", "--name-only", "HEAD~1", "HEAD"], capture_output=True, text=True).stdout
+              urls = []
+              for f in out.split():
+                  if not f.endswith(".html") or not os.path.exists(f):
+                      continue
+                  path = f[:-len("index.html")] if f.endswith("index.html") else f
+                  urls.append(f"https://{host}/{path}")
+          urls = sorted(set(urls))[:10000]
+          json.dump(urls, open("/tmp/urls.json", "w"))
+          print(f"{len(urls)} URL(s):", *urls, sep="\n")
+          PY
+      - name: Wait for Cloudflare Pages deploy
+        run: sleep 120
+      - name: Ping IndexNow
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, sys
+          urls = json.load(open("/tmp/urls.json"))
+          if not urls:
+              print("nothing to ping"); sys.exit(0)
+          key = "005864254881bd4d0521f6975365bf48"
+          body = json.dumps({"host": "bloomaffirmations.app", "key": key,
+                             "keyLocation": f"https://bloomaffirmations.app/{key}.txt",
+                             "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          try:
+              r = urllib.request.urlopen(req, timeout=30)
+              print("IndexNow status", r.status)  # 200 or 202 = accepted
+          except urllib.error.HTTPError as e:
+              print("IndexNow status", e.code, e.read()[:300])
+              sys.exit(1 if e.code not in (200, 202) else 0)
+          PY
