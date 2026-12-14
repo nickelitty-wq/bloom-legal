@@ -36,5 +36,6 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /media/
 
 Sitemap: https://bloomaffirmations.app/sitemap.xml
