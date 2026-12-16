@@ -3,3 +3,14 @@
 /ig/       https://apps.apple.com/app/apple-store/id6760873420?pt=128231635&ct=instagram&mt=8   302
 /insta     https://apps.apple.com/app/apple-store/id6760873420?pt=128231635&ct=instagram&mt=8   302
 /insta/    https://apps.apple.com/app/apple-store/id6760873420?pt=128231635&ct=instagram&mt=8   302
+# TikTok (Dec 16): bio link or typed text on each account, ct= per account so ASC App Analytics shows installs per TikTok account.
+/tiktok    https://apps.apple.com/app/apple-store/id6760873420?pt=128231635&ct=tiktok&mt=8   302
+/tiktok/   https://apps.apple.com/app/apple-store/id6760873420?pt=128231635&ct=tiktok&mt=8   302
+/jessie    https://apps.apple.com/app/apple-store/id6760873420?pt=128231635&ct=tiktok_jessie&mt=8   302
+/jessie/   https://apps.apple.com/app/apple-store/id6760873420?pt=128231635&ct=tiktok_jessie&mt=8   302
+/cards     https://apps.apple.com/app/apple-store/id6760873420?pt=128231635&ct=tiktok_cards&mt=8   302
+/cards/    https://apps.apple.com/app/apple-store/id6760873420?pt=128231635&ct=tiktok_cards&mt=8   302
+/healing   https://apps.apple.com/app/apple-store/id6760873420?pt=128231635&ct=tiktok_healing&mt=8   302
+/healing/  https://apps.apple.com/app/apple-store/id6760873420?pt=128231635&ct=tiktok_healing&mt=8   302
+/zoey      https://apps.apple.com/app/apple-store/id6760873420?pt=128231635&ct=tiktok_zoey&mt=8   302
+/zoey/     https://apps.apple.com/app/apple-store/id6760873420?pt=128231635&ct=tiktok_zoey&mt=8   302
