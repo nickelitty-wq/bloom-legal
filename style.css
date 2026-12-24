@@ -179,25 +179,25 @@ body.home {
   align-items: center;
   gap: 14px;
   height: 64px;
-  background: #1a1a1a;
+  background: #000;
   color: #fff;
-  padding: 0 28px 0 24px;
-  border-radius: 16px;
+  padding: 0 22px 0 18px;
+  border-radius: 11px;
+  box-shadow: inset 0 0 0 1.5px #a6a6a6;
+  box-sizing: border-box;
   text-decoration: none;
   border: none;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
   transition: transform 0.15s ease, opacity 0.15s ease;
 }
-.store-badge svg { width: 28px; height: 28px; }
+.store-badge svg { width: 34px; height: 34px; flex: none; }
 .store-badge:hover { transform: translateY(-2px); opacity: 0.92; }
 .store-row { display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
-.store-badge.store-soon { background:transparent; color:#5f2540; box-shadow:inset 0 0 0 1.5px #d9a3b8; }
-.store-badge.store-soon .store-small { color:#7d4a60; }
-.store-badge.store-soon .store-big { color:#5f2540; }
+.store-row .store-badge { min-width:216px; }
 #android { scroll-margin-top:24px; }
 .store-badge .store-text { text-align: left; line-height: 1.15; }
-.store-badge .store-small { font-size: 13px; color: #d8d8d8; display: block; }
-.store-badge .store-big { font-size: 22px; font-weight: 600; display: block; color: #fff; }
+.store-badge .store-small { font-size: 13px; color: #fff; display: block; }
+.store-badge .store-big { font-size: 25px; font-weight: 600; letter-spacing: -0.4px; display: block; color: #fff; white-space: nowrap; }
 
 .site-footer {
   margin: 0;
