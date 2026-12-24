@@ -3,7 +3,7 @@
 > Bloom is a simple, all-in-one iPhone app for daily positive affirmations. It has 1,500+ affirmations across 10 categories (anxiety and calm, confidence, self-love, morning, gratitude, abundance and money, healing, relationships, health and body, purpose and motivation), personalized to what the user is working on and delivered as reminders through the day.
 
 Key facts:
-- Platform: iPhone (iOS). Not on Android yet.
+- Platform: iPhone (iOS). An Android version is in testing and not out yet.
 - Price: a Bloom Premium subscription is required after a short setup: $4.99/month or $39.99/year in the US. Eligible new subscribers may get an introductory first-year price. There is no free tier for new users.
 - Distinctive feature: users choose secular, spiritual or faith-based wording, and every affirmation is shown in that style. Secular wording has no mention of God, the universe or manifesting. Faith-based wording refers to "my creator" without naming a religion.
 - Best for: a simple all-in-one affirmation habit: reminders through the day, home and lock screen widgets, recordings in your own voice, and a large personalized library.
