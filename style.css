@@ -278,3 +278,19 @@ ul.who li { font-size:17px; }
   .topbar nav a:not(.nav-cta) { display:none; }
   .band { padding:48px 20px; }
 }
+
+/* Book (Dec 25) */
+.book-box { display:flex; gap:22px; align-items:center; margin:36px 0; padding:22px; border-radius:20px; background:#fdf2f5; }
+.book-box img { width:110px; height:auto; border-radius:6px; display:block; box-shadow:0 8px 20px rgba(90,18,46,.25); }
+.book-box h2 { font-size:19px; margin:0 0 6px; display:block; }
+.book-box p { margin:0 0 12px; color:#3a3a3a; }
+.book-box .book-links { margin:0; display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
+.book-btn { display:inline-block; background:#6A1636; color:#fff !important; text-decoration:none; font-weight:600; padding:11px 18px; border-radius:12px; }
+.book-btn:hover { background:#5A122E; }
+.book-hero { display:grid; grid-template-columns:260px 1fr; gap:36px; align-items:center; }
+.book-hero img { width:100%; height:auto; border-radius:8px; display:block; box-shadow:0 14px 34px rgba(90,18,46,.3); }
+.book-list { padding-left:20px; } .book-list li { margin:8px 0; }
+@media (max-width:640px) { .book-hero { grid-template-columns:1fr; gap:22px; } .book-hero img { width:200px; margin:0 auto; } }
+.book-box > a, .book-hero > a { border-bottom:none; display:block; flex-shrink:0; }
+.book-hero { margin-top:18px; }
+@media (max-width:480px) { .book-box { gap:16px; padding:18px; align-items:flex-start; } .book-box img { width:84px; } .book-box .book-btn { padding:10px 14px; font-size:15px; white-space:nowrap; } }
